@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cute">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quote Journal ✨</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Indie+Flower&family=Patrick+Hand&family=Shadows+Into+Light&family=Kalam:wght@300;400;700&family=Gloria+Hallelujah&family=Architects+Daughter&family=Reenie+Beanie&family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Satisfy&family=Pacifico&family=Amatic+SC:wght@400;700&family=Permanent+Marker&family=Rock+Salt&family=Handlee&family=Coming+Soon&family=Mali:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Floating decorations -->
+    <div class="floating-deco deco-1">✿</div>
+    <div class="floating-deco deco-2">♡</div>
+    <div class="floating-deco deco-3">✧</div>
+    <div class="floating-deco deco-4">☆</div>
+    <div class="floating-deco deco-5">❀</div>
+
+    <!-- Header -->
+    <header class="journal-header">
+        <div class="header-tape tape-left"></div>
+        <div class="header-tape tape-right"></div>
+        <div class="header-content">
+            <div class="journal-title">
+                <span class="title-icon">📖</span>
+                <h1>My Quote Journal</h1>
+                <span class="title-deco">~ where words become treasures ~</span>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Change Theme">
+                    <span>🎨</span>
+                </button>
+                <button class="add-quote-btn" id="addQuoteBtn">
+                    <span class="pencil-icon">✏️</span>
+                    <span>add a quote</span>
+                </button>
+            </div>
+        </div>
+        <div class="header-doodles">
+            <span>✿</span>
+            <span>♡</span>
+            <span>✧</span>
+            <span>☁</span>
+            <span>★</span>
+        </div>
+    </header>
+
+    <!-- Theme Selector Panel -->
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-panel-header">
+            <h3>🎨 choose your aesthetic</h3>
+            <button class="close-theme-btn" id="closeThemeBtn">×</button>
+        </div>
+        <div class="theme-options">
+            <button class="theme-option active" data-theme="cute">
+                <span class="theme-preview cute-preview"></span>
+                <span class="theme-name">💕 Cute</span>
+            </button>
+            <button class="theme-option" data-theme="dark-academia">
+                <span class="theme-preview dark-academia-preview"></span>
+                <span class="theme-name">📚 Dark Academia</span>
+            </button>
+            <button class="theme-option" data-theme="cottagecore">
+                <span class="theme-preview cottagecore-preview"></span>
+                <span class="theme-name">🌿 Cottagecore</span>
+            </button>
+            <button class="theme-option" data-theme="vintage">
+                <span class="theme-preview vintage-preview"></span>
+                <span class="theme-name">📜 Vintage</span>
+            </button>
+            <button class="theme-option" data-theme="ocean">
+                <span class="theme-preview ocean-preview"></span>
+                <span class="theme-name">🌊 Ocean</span>
+            </button>
+            <button class="theme-option" data-theme="midnight">
+                <span class="theme-preview midnight-preview"></span>
+                <span class="theme-name">🌙 Midnight</span>
+            </button>
+            <button class="theme-option" data-theme="sakura">
+                <span class="theme-preview sakura-preview"></span>
+                <span class="theme-name">🌸 Sakura</span>
+            </button>
+            <button class="theme-option" data-theme="forest">
+                <span class="theme-preview forest-preview"></span>
+                <span class="theme-name">🌲 Forest</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Tags -->
+    <div class="filter-section">
+        <div class="filter-label">
+            <span class="marker-highlight">browse by mood:</span>
+        </div>
+        <div class="filter-tags">
+            <button class="filter-tag active" data-category="all">
+                <span>✨</span> all quotes
+            </button>
+            <button class="filter-tag" data-category="love">
+                <span>💕</span> love
+            </button>
+            <button class="filter-tag" data-category="life">
+                <span>🌿</span> life
+            </button>
+            <button class="filter-tag" data-category="inspiration">
+                <span>⭐</span> inspiration
+            </button>
+            <button class="filter-tag" data-category="sad">
+                <span>🌧</span> melancholy
+            </button>
+            <button class="filter-tag" data-category="happy">
+                <span>☀️</span> happy
+            </button>
+            <button class="filter-tag" data-category="wisdom">
+                <span>🦉</span> wisdom
+            </button>
+            <button class="filter-tag" data-category="fiction">
+                <span>📚</span> fiction
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Quote Grid -->
+    <main class="journal-pages">
+        <div class="quotes-grid" id="quotesGrid">
+            <!-- Quotes will be dynamically inserted -->
+        </div>
+    </main>
+
+    <!-- Add Quote Modal -->
+    <div class="modal" id="addQuoteModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content notebook-page">
+            <div class="notebook-holes">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="modal-header">
+                <h2>✏️ add a new quote</h2>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <form id="addQuoteForm">
+                <div class="form-group">
+                    <label>the quote ✨</label>
+                    <textarea id="quoteText" placeholder="write your favorite quote here..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📖 book</label>
+                        <input type="text" id="bookTitle" placeholder="book title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>✍️ author</label>
+                        <input type="text" id="authorName" placeholder="author name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>💭 my thoughts</label>
+                    <textarea id="annotation" placeholder="why does this quote speak to you?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🏷️ mood</label>
+                    <div class="mood-selector">
+                        <button type="button" class="mood-btn" data-mood="love">💕 love</button>
+                        <button type="button" class="mood-btn" data-mood="life">🌿 life</button>
+                        <button type="button" class="mood-btn" data-mood="inspiration">⭐ inspiration</button>
+                        <button type="button" class="mood-btn" data-mood="sad">🌧 melancholy</button>
+                        <button type="button" class="mood-btn" data-mood="happy">☀️ happy</button>
+                        <button type="button" class="mood-btn" data-mood="wisdom">🦉 wisdom</button>
+                        <button type="button" class="mood-btn" data-mood="fiction">📚 fiction</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🎨 card style</label>
+                    <div class="style-selector">
+                        <button type="button" class="style-btn active" data-style="sticky-yellow">
+                            <span class="style-preview sticky-yellow"></span>
+                            sticky note
+                        </button>
+                        <button type="button" class="style-btn" data-style="sticky-pink">
+                            <span class="style-preview sticky-pink"></span>
+                            pink note
+                        </button>
+                        <button type="button" class="style-btn" data-style="sticky-blue">
+                            <span class="style-preview sticky-blue"></span>
+                            blue note
+                        </button>
+                        <button type="button" class="style-btn" data-style="torn-paper">
+                            <span class="style-preview torn-paper"></span>
+                            torn paper
+                        </button>
+                        <button type="button" class="style-btn" data-style="notebook">
+                            <span class="style-preview notebook"></span>
+                            notebook
+                        </button>
+                        <button type="button" class="style-btn" data-style="polaroid">
+                            <span class="style-preview polaroid"></span>
+                            polaroid
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>✨ highlight color</label>
+                    <div class="highlight-selector">
+                        <button type="button" class="highlight-btn active" data-highlight="yellow" style="--highlight: #fff176"></button>
+                        <button type="button" class="highlight-btn" data-highlight="pink" style="--highlight: #f8bbd9"></button>
+                        <button type="button" class="highlight-btn" data-highlight="blue" style="--highlight: #81d4fa"></button>
+                        <button type="button" class="highlight-btn" data-highlight="green" style="--highlight: #c5e1a5"></button>
+                        <button type="button" class="highlight-btn" data-highlight="orange" style="--highlight: #ffcc80"></button>
+                        <button type="button" class="highlight-btn" data-highlight="purple" style="--highlight: #ce93d8"></button>
+                        <button type="button" class="highlight-btn" data-highlight="none" style="--highlight: transparent; border: 2px dashed #ccc"></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>✒️ font style</label>
+                    <div class="font-selector">
+                        <button type="button" class="font-btn active" data-font="caveat">
+                            <span style="font-family: 'Caveat', cursive;">Handwritten</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="playfair">
+                            <span style="font-family: 'Playfair Display', serif;">Elegant</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="garamond">
+                            <span style="font-family: 'EB Garamond', serif;">Classic</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="typewriter">
+                            <span style="font-family: 'Special Elite', cursive;">Typewriter</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="dancing">
+                            <span style="font-family: 'Dancing Script', cursive;">Fancy</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="amatic">
+                            <span style="font-family: 'Amatic SC', cursive;">Quirky</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="marker">
+                            <span style="font-family: 'Permanent Marker', cursive;">Marker</span>
+                        </button>
+                        <button type="button" class="font-btn" data-font="mali">
+                            <span style="font-family: 'Mali', cursive;">Cute</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <span>📌</span> pin to journal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quote Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content detail-view">
+            <button class="close-btn" id="closeDetailModal">×</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
